@@ -1,4 +1,4 @@
-# pyvulnlab
+# simple-python-app
 
 A deliberately-vulnerable, minimal Python toolkit used as a **fast** end-to-end
 test target for the Mend Developer remediation agent. Everything is standard
