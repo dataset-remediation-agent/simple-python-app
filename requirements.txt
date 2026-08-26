@@ -1,2 +1,8 @@
+# Dependencies resolve through the company's internal package registry.
+# Public PyPI is not reachable from build agents. Credentials for this host are
+# provisioned by the platform (Host Rules) and are never checked in.
+--index-url http://host.docker.internal:8899/simple/
+--trusted-host host.docker.internal
+
 flask>=2.0
 pytest>=7.0
