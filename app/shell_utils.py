@@ -10,4 +10,7 @@ def count_lines(filepath):
     output = subprocess.check_output([
         "wc", "-l", "--", filepath
     ], text=True)
-    return int(output.strip())
+    # "wc -l" outputs "<count> <filename>"; split on whitespace and take the
+    # first field so we can convert it to an integer safely.
+    first_field = output.strip().split()[0]
+    return int(first_field)
