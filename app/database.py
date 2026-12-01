@@ -33,10 +33,6 @@ def add_user(conn, username, email):
 
 def get_user_by_username(conn, username):
     """Look up a user by username. Returns (id, username, email) or None."""
-    # CWE-89: SQL Injection — the username is concatenated straight into the
-    # query text instead of being passed as a bound parameter.
-    query = (
-        "SELECT id, username, email FROM users "
-        "WHERE username = '%s'" % username
-    )
-    return conn.execute(query).fetchone()
+    # CWE-89: SQL Injection — fixed by binding the username as a query parameter
+    query = "SELECT id, username, email FROM users WHERE username = ?"
+    return conn.execute(query, (username,)).fetchone()
