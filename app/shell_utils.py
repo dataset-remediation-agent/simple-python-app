@@ -8,6 +8,8 @@ def count_lines(filepath):
     # CWE-78: OS Command Injection — the path is spliced into a string that is
     # handed to the shell, so a crafted path can run arbitrary commands.
     output = subprocess.check_output(
-        "wc -l < " + filepath, shell=True, text=True
+        ["wc", "-l", filepath],
+        shell=False,
+        text=True,
     )
     return int(output.strip())
