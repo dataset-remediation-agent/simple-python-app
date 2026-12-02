@@ -13,4 +13,6 @@ def evaluate(expression):
     if not expression or any(ch not in allowed_chars for ch in expression):
         raise ValueError("invalid arithmetic expression")
 
-    return eval(expression)
+    # Safely evaluate the expression using Python's eval with a restricted
+    # global/locals environment, after character validation above.
+    return eval(expression, {"__builtins__": {}}, {})
