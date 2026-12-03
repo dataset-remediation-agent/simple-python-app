@@ -11,4 +11,4 @@ def evaluate(expression):
     allowed_chars = "0123456789+-*/(). "
     if not all(ch in allowed_chars for ch in expression):
         raise ValueError("invalid arithmetic expression")
-    return eval(expression)
+    return eval(expression, {"__builtins__": {}}, {})
