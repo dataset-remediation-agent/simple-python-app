@@ -1,16 +1,18 @@
 """Serialize and restore a small config dict as a portable string."""
 
 import base64
-import pickle
+import json
 
 
 def serialize_config(config):
     """Encode a config dict to an ASCII-safe string."""
-    return base64.b64encode(pickle.dumps(config)).decode("ascii")
+    # Use JSON for data-only serialization and base64 for ASCII-safe transport.
+    json_blob = json.dumps(config).encode("utf-8")
+    return base64.b64encode(json_blob).decode("ascii")
 
 
 def load_config(blob):
     """Decode a config string produced by :func:`serialize_config`."""
-    # CWE-502: Deserialization of Untrusted Data — pickle will execute
-    # reduce hooks embedded in a hostile payload during load.
-    return pickle.loads(base64.b64decode(blob))
+    # JSON deserialization is data-only and avoids arbitrary code execution.
+    json_blob = base64.b64decode(blob).decode("utf-8")
+    return json.loads(json_blob)
