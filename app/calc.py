@@ -13,7 +13,9 @@ def evaluate(expression):
         raise TypeError("expression must be a string")
     if not all(ch in allowed_chars for ch in expression):
         raise ValueError("invalid arithmetic expression")
+
     # Evaluate the sanitized expression in an empty global/locals scope so that
     # even if a crafted payload slipped past the character filter, it would not
     # be able to access builtins or application globals.
-    return eval(expression, {"__builtins__": {}}, {})
+    compiled = compile(expression, "<expression>", "eval")
+    return eval(compiled, {"__builtins__": {}}, {})
