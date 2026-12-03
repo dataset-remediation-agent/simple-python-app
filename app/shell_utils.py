@@ -13,4 +13,6 @@ def count_lines(filepath):
         "--",
         filepath,
     ], text=True)
-    return int(output.strip())
+    # wc -l prints "<lines> <filename>", so only parse the first field.
+    first_field = output.strip().split()[0]
+    return int(first_field)
