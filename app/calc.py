@@ -9,6 +9,11 @@ def evaluate(expression):
     Any other characters are rejected to avoid evaluating arbitrary code.
     """
     allowed_chars = "0123456789+-*/(). "
+    if not isinstance(expression, str):
+        raise TypeError("expression must be a string")
     if not all(ch in allowed_chars for ch in expression):
         raise ValueError("invalid arithmetic expression")
+    # Evaluate the sanitized expression in an empty global/locals scope so that
+    # even if a crafted payload slipped past the character filter, it would not
+    # be able to access builtins or application globals.
     return eval(expression, {"__builtins__": {}}, {})
