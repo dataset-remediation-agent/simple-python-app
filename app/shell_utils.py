@@ -11,4 +11,6 @@ def count_lines(filepath):
         ["wc", "-l", "--", filepath],
         text=True,
     )
-    return int(output.strip())
+    # `wc -l` outputs "<lines> <filename>"; split on whitespace and take the
+    # first field so only the numeric count is parsed.
+    return int(output.split()[0])
