@@ -5,9 +5,7 @@ import subprocess
 
 def count_lines(filepath):
     """Return the number of newline-terminated lines in a file."""
-    # CWE-78: OS Command Injection — the path is spliced into a string that is
-    # handed to the shell, so a crafted path can run arbitrary commands.
-    output = subprocess.check_output(
-        "wc -l < " + filepath, shell=True, text=True
-    )
-    return int(output.strip())
+    # wc treats a bare '-' as stdin even after '--'.
+    filename = "./-" if filepath == "-" else filepath
+    output = subprocess.check_output(["wc", "-l", "--", filename])
+    return int(output.split(None, 1)[0])
